@@ -8,4 +8,4 @@ export const firebaseConfig = {
     measurementId: "G-E5RZZ0TBBH"
 };
 
-export const wishesAdminEmail = "wishes-admin@cake-shop-live.firebaseapp.com";
+export const wishesAdminEmail = "droppreneurbiz.tamim@gmail.com";

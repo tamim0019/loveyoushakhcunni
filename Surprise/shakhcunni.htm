@@ -986,14 +986,15 @@
         function openWishesPage() {
             changeScreen(version => {
                 const content = makeText("div", "content");
-                const title = makeText("h2");
-                title.textContent = "Her Wishes";
                 const prompt = makeText("p", "prompt");
-                prompt.textContent = "Enter the code to read her wishes.";
+                prompt.textContent = "Enter the code to read wishes";
                 const form = makeText("form", "code-form");
                 const input = document.createElement("input");
-                input.type = "password";
-                input.autocomplete = "current-password";
+                input.type = "text";
+                input.autocomplete = "off";
+                input.autocapitalize = "off";
+                input.spellcheck = false;
+                input.placeholder = "Enter code";
                 input.setAttribute("aria-label", "Wishes code");
                 input.required = true;
                 const submit = document.createElement("button");
@@ -1009,7 +1010,7 @@
                     changeScreen(startPage);
                 });
                 form.append(input, submit);
-                content.append(title, prompt, form, feedback, back);
+                content.append(prompt, form, feedback, back);
                 screen.append(content);
                 input.focus();
 
@@ -1023,7 +1024,7 @@
                         await services.authSdk.signInWithEmailAndPassword(
                             services.auth,
                             services.wishesAdminEmail,
-                            input.value
+                            input.value.trim()
                         );
                         if (version !== screenVersion) {
                             await services.authSdk.signOut(services.auth);
