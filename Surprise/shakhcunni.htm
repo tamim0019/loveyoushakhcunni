@@ -283,7 +283,19 @@
         }
 
         .good-wishes {
+            height: 255px;
+            min-height: 255px;
             gap: .8rem;
+            align-items: stretch;
+            justify-content: flex-start;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .good-wishes::-webkit-scrollbar {
+            display: none;
         }
 
         .good-wishes h2 {
@@ -292,10 +304,11 @@
         }
 
         .good-wishes p {
-            max-width: 46ch;
+            width: 100%;
             margin: 0;
             font-size: .83rem;
             line-height: 1.75;
+            text-align: left;
         }
 
         .happy h2 {
@@ -563,6 +576,7 @@
             main { width: min(100% - 1.25rem, 720px); padding: 1.25rem 0; }
             .screen { min-height: 320px; border-radius: 23px; }
             .content { min-height: 240px; }
+            .good-wishes { height: 240px; min-height: 240px; }
             .choices { gap: .65rem; }
             .choices button { min-width: 112px; }
             .wishes-header { align-items: flex-start; }
@@ -601,6 +615,7 @@
         let firebaseServicesPromise;
         let activeFirebaseServices;
         let wishesOpen = false;
+        let tapAudioContext;
 
         const firebaseSdkVersion = "11.10.0";
 
@@ -653,6 +668,47 @@
             if (className) element.className = className;
             return element;
         }
+
+        function playTapSound() {
+            const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextConstructor) return;
+
+            try {
+                if (!tapAudioContext) tapAudioContext = new AudioContextConstructor();
+                const context = tapAudioContext;
+                if (context.state === "suspended") {
+                    context.resume().catch(error => console.error("Could not resume tap sound.", error));
+                }
+
+                const oscillator = context.createOscillator();
+                const gain = context.createGain();
+                const startTime = context.currentTime;
+                oscillator.type = "sine";
+                oscillator.frequency.setValueAtTime(620, startTime);
+                oscillator.frequency.exponentialRampToValueAtTime(880, startTime + .045);
+                gain.gain.setValueAtTime(.0001, startTime);
+                gain.gain.exponentialRampToValueAtTime(.12, startTime + .008);
+                gain.gain.exponentialRampToValueAtTime(.0001, startTime + .075);
+                oscillator.connect(gain);
+                gain.connect(context.destination);
+                oscillator.start(startTime);
+                oscillator.stop(startTime + .08);
+            } catch (error) {
+                console.error("Could not play tap sound.", error);
+            }
+        }
+
+        document.addEventListener("click", event => {
+            if (!(event.target instanceof Element)) return;
+            const control = event.target.closest("button, [role='button'], [role='option']");
+            if (!control || control.matches(":disabled, [aria-disabled='true']")) return;
+            playTapSound();
+        });
+
+        document.addEventListener("change", event => {
+            if (!(event.target instanceof Element)) return;
+            if (event.target.matches("select, input[type='radio'], input[type='checkbox']")) playTapSound();
+        });
 
         function makeButton(text, callback, secondary = false) {
             const button = document.createElement("button");
@@ -733,19 +789,11 @@
                 const reaction = makeText("div", "reaction");
                 const firstGroup = makeText("div", "reaction-group");
                 const firstLine = makeText("p");
-                const firstGif = makeText("img");
-                firstGif.src = "gif1.gif";
-                firstGif.alt = "";
-                firstGif.addEventListener("error", () => { firstGif.hidden = true; }, { once: true });
-                firstGroup.append(firstGif, firstLine);
+                firstGroup.append(firstLine);
                 reaction.append(firstGroup);
 
                 const secondGroup = makeText("div", "reaction-group");
                 const secondLine = makeText("p");
-                const secondGif = makeText("img");
-                secondGif.src = "gif2.gif";
-                secondGif.alt = "";
-                secondGif.addEventListener("error", () => { secondGif.hidden = true; }, { once: true });
                 const question = makeText("p", "question-line");
                 content.append(reaction);
                 screen.append(content);
@@ -759,7 +807,6 @@
                 reaction.append(gap, secondGroup);
                 secondGroup.append(secondLine);
                 if (!await typeText(secondLine, "You don't even love me", version, 38)) return;
-                secondGroup.append(secondGif);
                 reaction.append(question);
                 if (!await typeText(question, "Now tell the truth, you love me?", version, 38)) return;
                 const choices = makeText("div", "choices");
@@ -889,7 +936,7 @@
                     gif.src = "unnamed.gif";
                     gif.alt = "";
                     gif.addEventListener("error", () => { gif.hidden = true; }, { once: true });
-                    question.replaceWith(gif);
+                    question.after(gif);
                     actions.remove();
 
                     const wishesArea = makeText("div", "wishes-area");
@@ -946,7 +993,14 @@
                             } catch (error) {
                                 console.error("Could not save wish.", error);
                                 wishError.hidden = false;
-                                await typeText(wishError, "Could not save your wish. Please check the Firebase setup and try again.", version, 24);
+                                const message = error.code === "permission-denied"
+                                    ? "Could not save your wish because Firestore rules blocked it. Deploy the Firestore rules and try again."
+                                    : error.code === "failed-precondition"
+                                        ? "Could not save your wish because Cloud Firestore is not ready. Check the Firebase setup and try again."
+                                        : error.code === "unavailable"
+                                            ? "Firebase is temporarily unavailable. Check your connection and try again."
+                                            : "Could not save your wish. Please check the Firebase setup and try again.";
+                                await typeText(wishError, message, version, 24);
                                 submit.disabled = false;
                             }
                         });
@@ -966,21 +1020,22 @@
         function showGoodWishesPage() {
             changeScreen(async version => {
                 const content = makeText("div", "content good-wishes");
+                content.setAttribute("role", "region");
+                content.setAttribute("aria-label", "A little message for you");
+                content.tabIndex = 0;
                 const title = makeText("h2");
                 const wishes = [
-                    "May your days always be filled with love, laughter, and little moments that make you smile.",
-                    "May every dream you carry find its way to you, and may you always feel cherished and supported.",
-                    "Keep shining, keep believing in yourself, and may the year ahead bring you endless happiness.",
-                    "Happy Anniversary, Shakhcunni. You deserve all the beautiful things in the world."
+                    "Today is Our first annivesery. soooo special,right? no no , so so soo much special. I think that's one of the greatest special day in my life. also rest of the special days also revolve around you. first meetup, first time we sat side by side, first time i held your hands, and the time i rested my head on your shoulder....every one of them is special. I have a very bad tempar, you know. I'm a little bit possesive when it comes to you. I cannot tolerate even this much. I'm a very jealous person. I love you sooo much, you can't even imagine. And i need you. without you, i'm nothing. You're my brave, my confidence, my motivation & the reason why i live.  I wish , you could achieve what ever you want. May all your wishes come true. I'm always here for you . even if i die, imagine that I am somewhere nearby. May your life be full of happiness—whether with me or with someone else. Though I’ll be terribly jealous if it happened with someone else.",
+                    "my last wish is that, when I die, I could see you're happy. no matter where ever you are",
                 ];
                 content.append(title);
                 screen.append(content);
-                if (!await typeText(title, "A little wish for you", version, 48)) return;
+                if (!await typeText(title, "A little message for you 💌", version, 48)) return;
 
                 for (const wish of wishes) {
                     const paragraph = makeText("p");
                     content.append(paragraph);
-                    if (!await typeText(paragraph, wish, version, 30)) return;
+                    if (!await typeText(paragraph, wish, version, 12)) return;
                 }
             });
         }
