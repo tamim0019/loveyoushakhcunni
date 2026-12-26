@@ -936,7 +936,7 @@
                     gif.src = "unnamed.gif";
                     gif.alt = "";
                     gif.addEventListener("error", () => { gif.hidden = true; }, { once: true });
-                    question.after(gif);
+                    question.replaceWith(gif);
                     actions.remove();
 
                     const wishesArea = makeText("div", "wishes-area");
