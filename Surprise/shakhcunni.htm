@@ -1,0 +1,1350 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff7f6">
+    <title>Happy Anniversary Shakhcunni</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #482d3b;
+            --muted: #957785;
+            --rose: #d65f80;
+            --rose-dark: #b94367;
+            --cream: #fff7f6;
+            --card: rgba(255, 255, 255, .86);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            color: var(--ink);
+            background:
+                radial-gradient(ellipse at 12% 10%, rgba(255, 206, 220, .75), transparent 34rem),
+                radial-gradient(ellipse at 90% 85%, rgba(255, 224, 198, .64), transparent 32rem),
+                var(--cream);
+            font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+        }
+
+        body::before,
+        body::after {
+            position: fixed;
+            z-index: -1;
+            color: rgba(214, 95, 128, .12);
+            font-size: clamp(8rem, 24vw, 17rem);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        body::before { top: 5%; left: -3rem; content: "♡"; transform: rotate(-18deg); }
+        body::after { right: -3rem; bottom: 1%; content: "♡"; transform: rotate(16deg); }
+
+        main {
+            width: min(100% - 2rem, 720px);
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: clamp(2rem, 8vh, 5rem) 0;
+            display: grid;
+            place-items: center;
+        }
+
+        .screen {
+            width: 100%;
+            min-height: 340px;
+            padding: clamp(1.5rem, 7vw, 3.5rem);
+            border: 1px solid rgba(255, 255, 255, .92);
+            border-radius: 30px;
+            background: var(--card);
+            box-shadow: 0 24px 80px rgba(117, 69, 83, .14), 0 3px 12px rgba(117, 69, 83, .05);
+            backdrop-filter: blur(12px);
+            transition: opacity .42s ease, transform .42s ease;
+        }
+
+        .screen.leaving { opacity: 0; transform: translateY(12px) scale(.99); }
+        .screen.entering { animation: screen-in .48s cubic-bezier(.2, .75, .2, 1) both; }
+
+        .content {
+            min-height: 255px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        h1, h2, p { overflow-wrap: anywhere; }
+
+        h1 {
+            margin: 0 0 1.25rem;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: -.045em;
+            line-height: 1.6;
+        }
+
+        h2 {
+            max-width: 26ch;
+            margin: 0 auto 1.25rem;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: .83rem;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .prompt {
+            margin: 0;
+            color: #705866;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: .83rem;
+            line-height: 1.6;
+        }
+
+        .choices {
+            min-height: 3.5rem;
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: .85rem;
+        }
+
+        .choices button {
+            min-height: 44px;
+            padding: .65rem 1.2rem;
+            font-size: .72rem;
+        }
+
+        button {
+            min-height: 50px;
+            padding: .8rem 1.5rem;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            color: white;
+            background: linear-gradient(135deg, #e78ba3, #c44e70);
+            box-shadow: 0 9px 20px rgba(196, 78, 112, .2);
+            font: inherit;
+            font-size: .83rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .2s ease, box-shadow .2s ease, opacity .25s ease;
+        }
+
+        button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(196, 78, 112, .3); }
+        button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #8e5268; outline-offset: 4px; }
+
+        .secondary {
+            color: #775d68;
+            border-color: #ead9de;
+            background: #fff;
+            box-shadow: 0 6px 16px rgba(117, 69, 83, .08);
+        }
+
+        .continue-wrap {
+            width: 100%;
+            min-height: 90px;
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            gap: .5rem;
+        }
+
+        .continue-wrap button {
+            transform: rotate(-4deg);
+            background: linear-gradient(135deg, #d96f8c, #bd4568);
+            animation: proof-in .55s cubic-bezier(.2, .75, .2, 1) both;
+        }
+
+        .pointing {
+            color: var(--rose-dark);
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            font-size: .83rem;
+            animation: point 1s ease-in-out infinite alternate;
+        }
+
+        .pointing .arrow { display: inline-block; font-size: 1rem; }
+
+        .reaction {
+            display: grid;
+            justify-items: center;
+            width: 100%;
+            gap: 0;
+        }
+
+        .reaction-group {
+            width: 100%;
+            display: grid;
+            justify-items: center;
+            gap: .75rem;
+        }
+
+        .reaction-gap {
+            width: 100%;
+            min-height: 2.7rem;
+            display: grid;
+            place-items: center;
+        }
+
+        .reaction p {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: .83rem;
+            line-height: 1.6;
+        }
+
+        .reaction img {
+            display: block;
+            width: min(100%, 270px);
+            max-height: 220px;
+            object-fit: contain;
+            border-radius: 18px;
+        }
+
+        .reaction-gap img {
+            width: min(100%, 180px);
+            max-height: 110px;
+            box-shadow: 0 8px 24px rgba(117, 69, 83, .12);
+        }
+
+        .reaction img[hidden] { display: none; }
+
+        .question-line { margin-top: .5rem !important; }
+        .more-actions { margin-top: 1.5rem; }
+        .more-link-button,
+        .more-actions button {
+            min-height: 36px;
+            padding: .5rem 1rem;
+            font-size: .62rem;
+        }
+        .more-link-button { margin-top: 1rem; }
+        .more-link-button { animation: more-in .45s ease both; }
+
+        .code-form {
+            width: min(100%, 420px);
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: .75rem;
+        }
+
+        .code-form input {
+            flex: 1 1 190px;
+            min-width: 0;
+            min-height: 50px;
+            padding: .75rem 1rem;
+            border: 1px solid #ead9de;
+            border-radius: 999px;
+            color: var(--ink);
+            background: white;
+            font: inherit;
+            font-size: .83rem;
+        }
+
+        .help-link {
+            margin-top: 1rem;
+            color: var(--rose-dark);
+            font-size: .83rem;
+            text-underline-offset: 4px;
+        }
+
+        .feedback {
+            min-height: 1.5em;
+            margin: .8rem 0 0;
+            color: var(--rose-dark);
+            font-size: .83rem;
+            font-weight: 600;
+        }
+
+        .sad-gif {
+            display: block;
+            width: min(100%, 180px);
+            max-height: 140px;
+            margin-bottom: 1rem;
+            object-fit: contain;
+            border-radius: 18px;
+            animation: more-in .45s ease both;
+        }
+
+        .swap-out { animation: red-away .42s ease forwards; pointer-events: none; }
+        .swap-in { animation: blue-in .42s ease both; }
+
+        .happy {
+            min-height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .good-wishes {
+            height: 255px;
+            min-height: 255px;
+            gap: .8rem;
+            align-items: stretch;
+            justify-content: flex-start;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .good-wishes::-webkit-scrollbar {
+            display: none;
+        }
+
+        .good-wishes h2 {
+            margin: 0;
+            color: var(--rose-dark);
+        }
+
+        .good-wishes p {
+            width: 100%;
+            margin: 0;
+            font-size: .83rem;
+            line-height: 1.75;
+            text-align: left;
+        }
+
+        .happy h2 {
+            position: relative;
+            z-index: 1;
+            max-width: 25ch;
+            margin: 0;
+            color: var(--rose-dark);
+            font-size: .83rem;
+            line-height: 1.6;
+        }
+
+        .happy-kiss {
+            margin: .8rem 0 0;
+            font-size: .83rem;
+            line-height: 1.6;
+        }
+
+        .happy-gap { flex: 0 0 4rem; }
+
+        .happy-question { margin-bottom: .5rem !important; }
+
+        .happy-actions {
+            position: relative;
+            width: min(100%, 360px);
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .happy-actions button {
+            min-height: 44px;
+            padding: .65rem 1.2rem;
+            font-size: .72rem;
+        }
+
+        .dodge-button {
+            position: absolute;
+            top: 50%;
+            left: 65%;
+            transform: translate(-50%, -50%);
+            transition: left .3s ease, top .3s ease, box-shadow .2s ease;
+        }
+
+        .dodge-button:hover { transform: translate(-50%, -50%); }
+
+        .love-gif {
+            display: block;
+            width: min(100%, 5rem);
+            max-height: 4rem;
+            margin: .5rem auto;
+            object-fit: contain;
+            border-radius: 18px;
+            animation: more-in .45s ease both;
+        }
+
+        .wishes-area {
+            width: min(100%, 360px);
+            margin: .35rem auto 0;
+            text-align: center;
+        }
+
+        .wishes-link {
+            display: inline-block;
+            color: var(--rose-dark);
+            font-size: .62rem;
+            text-underline-offset: 3px;
+            cursor: pointer;
+        }
+
+        .wish-form {
+            margin-top: .65rem;
+            display: grid;
+            justify-items: center;
+            gap: .65rem;
+        }
+
+        .wish-error {
+            margin: 0;
+            color: var(--rose-dark);
+            font-size: .75rem;
+        }
+
+        .wish-input {
+            width: 100%;
+            min-height: 5rem;
+            padding: .7rem .85rem;
+            border: 1px solid #ead9de;
+            border-radius: 14px;
+            color: var(--ink);
+            background: #fff;
+            font: inherit;
+            font-size: .83rem;
+            resize: vertical;
+        }
+
+        .wish-submit {
+            min-height: 36px;
+            padding: .5rem 1rem;
+            font-size: .72rem;
+        }
+
+        .wish-result {
+            margin: .65rem 0 0;
+            color: var(--rose-dark);
+            font-size: .83rem;
+            font-weight: 600;
+        }
+
+        #wishes-entry {
+            position: fixed;
+            z-index: 2;
+            top: .8rem;
+            right: 1rem;
+            color: var(--muted);
+            font-size: 1rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        #wishes-entry:focus-visible {
+            outline: 2px solid var(--rose-dark);
+            outline-offset: 4px;
+        }
+
+        .wishes-content {
+            min-height: 0;
+            align-items: stretch;
+            justify-content: flex-start;
+            text-align: left;
+        }
+
+        .wishes-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .8rem;
+        }
+
+        .wishes-header h2 {
+            margin: 0;
+            text-align: left;
+        }
+
+        .wishes-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: .5rem;
+        }
+
+        .wishes-controls button {
+            min-height: 38px;
+            padding: .5rem .9rem;
+            font-size: .72rem;
+        }
+
+        .wishes-back {
+            display: inline-block;
+            margin-top: .8rem;
+            color: var(--rose-dark);
+            font-size: .78rem;
+            text-underline-offset: 3px;
+        }
+
+        .wishes-feedback {
+            min-height: 1.4em;
+            margin: .8rem 0 0;
+            color: var(--rose-dark);
+            font-size: .78rem;
+        }
+
+        .wishes-list {
+            width: 100%;
+            margin-top: .5rem;
+            display: grid;
+            gap: .7rem;
+        }
+
+        .wish-item {
+            position: relative;
+            padding: .8rem 4.1rem .8rem .9rem;
+            border: 1px solid #ead9de;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, .76);
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .wish-item:focus-visible {
+            outline: 3px solid #8e5268;
+            outline-offset: 3px;
+        }
+
+        .wish-item-text {
+            margin: 0;
+            color: var(--ink);
+            font-size: .83rem;
+            white-space: pre-wrap;
+        }
+
+        .wish-item time {
+            display: block;
+            margin-top: .45rem;
+            color: var(--muted);
+            font-size: .7rem;
+        }
+
+        .wish-delete {
+            position: absolute;
+            top: 50%;
+            right: .55rem;
+            min-height: 34px;
+            padding: .45rem .75rem;
+            font-size: .68rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-50%);
+        }
+
+        .wish-item:hover .wish-delete,
+        .wish-item:focus-within .wish-delete,
+        .wish-item.delete-visible .wish-delete {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .wish-delete:hover { transform: translateY(-50%); }
+
+        .heart {
+            position: absolute;
+            bottom: -2rem;
+            left: var(--left);
+            color: var(--rose);
+            font-size: var(--size);
+            animation: float-heart var(--duration) linear infinite;
+            animation-delay: var(--delay);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes screen-in {
+            from { opacity: 0; transform: translateY(14px) scale(.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes proof-in {
+            from { opacity: 0; transform: translateY(12px) rotate(5deg) scale(.82); }
+            to { opacity: 1; transform: translateY(0) rotate(-4deg) scale(1); }
+        }
+        @keyframes more-in {
+            from { opacity: 0; transform: translateY(10px) scale(.94); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes point { to { transform: translate(-4px, -4px); } }
+        @keyframes red-away { to { opacity: 0; transform: translateX(45px) rotate(9deg) scale(.7); } }
+        @keyframes blue-in { from { opacity: 0; transform: translateX(-24px) scale(.8); } to { opacity: 1; transform: translateX(0) scale(1); } }
+        @keyframes float-heart {
+            0% { opacity: 0; transform: translateY(0) rotate(-12deg) scale(.7); }
+            15% { opacity: .8; }
+            100% { opacity: 0; transform: translateY(-370px) rotate(24deg) scale(1.2); }
+        }
+
+        @media (max-width: 480px) {
+            main { width: min(100% - 1.25rem, 720px); padding: 1.25rem 0; }
+            .screen { min-height: 320px; border-radius: 23px; }
+            .content { min-height: 240px; }
+            .good-wishes { height: 240px; min-height: 240px; }
+            .choices { gap: .65rem; }
+            .choices button { min-width: 112px; }
+            .wishes-header { align-items: flex-start; }
+            .wishes-controls button { min-width: 0; }
+        }
+
+        @media (hover: none) {
+            .wish-item:hover .wish-delete { opacity: 0; visibility: hidden; }
+            .wish-item.delete-visible .wish-delete,
+            .wish-item:focus-within .wish-delete { opacity: 1; visibility: visible; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+
+            .heart { bottom: 8%; opacity: .55; animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <span id="wishes-entry" role="button" tabindex="0" aria-label="Open Wishes Page" title="Open Wishes Page">`</span>
+    <main>
+        <section class="screen" id="screen" aria-live="polite"></section>
+    </main>
+    <script>
+        const screen = document.querySelector("#screen");
+        const wishesEntry = document.querySelector("#wishes-entry");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let screenVersion = 0;
+        let answerTimer;
+        let firebaseServicesPromise;
+        let activeFirebaseServices;
+        let wishesOpen = false;
+        let tapAudioContext;
+
+        const firebaseSdkVersion = "11.10.0";
+
+        async function getFirebaseServices() {
+            if (!firebaseServicesPromise) {
+                firebaseServicesPromise = (async () => {
+                    const [configModule, appSdk, authSdk, firestoreSdk] = await Promise.all([
+                        import("./firebase-config.js"),
+                        import(`https://www.gstatic.com/firebasejs/${firebaseSdkVersion}/firebase-app.js`),
+                        import(`https://www.gstatic.com/firebasejs/${firebaseSdkVersion}/firebase-auth.js`),
+                        import(`https://www.gstatic.com/firebasejs/${firebaseSdkVersion}/firebase-firestore.js`)
+                    ]);
+                    const { firebaseConfig, wishesAdminEmail } = configModule;
+                    const requiredConfig = [
+                        firebaseConfig.apiKey,
+                        firebaseConfig.authDomain,
+                        firebaseConfig.projectId,
+                        firebaseConfig.appId
+                    ];
+                    if (requiredConfig.some(value => !value) || !wishesAdminEmail) {
+                        throw new Error("Firebase is not configured. Follow Surprise/FIREBASE_SETUP.md.");
+                    }
+
+                    const app = appSdk.initializeApp(firebaseConfig);
+                    const auth = authSdk.getAuth(app);
+                    await authSdk.setPersistence(auth, authSdk.inMemoryPersistence);
+                    return { auth, authSdk, db: firestoreSdk.getFirestore(app), firestoreSdk, wishesAdminEmail };
+                })();
+            }
+            return firebaseServicesPromise;
+        }
+
+        function typeText(element, text, version, speed = 34) {
+            return new Promise(resolve => {
+                const characters = Array.from(text);
+                let index = 0;
+                element.textContent = "";
+                function writeNext() {
+                    if (version !== screenVersion) return resolve(false);
+                    if (index >= characters.length) return resolve(true);
+                    element.textContent += characters[index++];
+                    window.setTimeout(writeNext, reducedMotion ? 0 : speed);
+                }
+                writeNext();
+            });
+        }
+
+        function makeText(tag, className) {
+            const element = document.createElement(tag);
+            if (className) element.className = className;
+            return element;
+        }
+
+        function playTapSound() {
+            const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextConstructor) return;
+
+            try {
+                if (!tapAudioContext) tapAudioContext = new AudioContextConstructor();
+                const context = tapAudioContext;
+                if (context.state === "suspended") {
+                    context.resume().catch(error => console.error("Could not resume tap sound.", error));
+                }
+
+                const oscillator = context.createOscillator();
+                const gain = context.createGain();
+                const startTime = context.currentTime;
+                oscillator.type = "sine";
+                oscillator.frequency.setValueAtTime(620, startTime);
+                oscillator.frequency.exponentialRampToValueAtTime(880, startTime + .045);
+                gain.gain.setValueAtTime(.0001, startTime);
+                gain.gain.exponentialRampToValueAtTime(.12, startTime + .008);
+                gain.gain.exponentialRampToValueAtTime(.0001, startTime + .075);
+                oscillator.connect(gain);
+                gain.connect(context.destination);
+                oscillator.start(startTime);
+                oscillator.stop(startTime + .08);
+            } catch (error) {
+                console.error("Could not play tap sound.", error);
+            }
+        }
+
+        document.addEventListener("click", event => {
+            if (!(event.target instanceof Element)) return;
+            const control = event.target.closest("button, [role='button'], [role='option']");
+            if (!control || control.matches(":disabled, [aria-disabled='true']")) return;
+            playTapSound();
+        });
+
+        document.addEventListener("change", event => {
+            if (!(event.target instanceof Element)) return;
+            if (event.target.matches("select, input[type='radio'], input[type='checkbox']")) playTapSound();
+        });
+
+        function makeButton(text, callback, secondary = false) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = text;
+            if (secondary) button.classList.add("secondary");
+            button.addEventListener("click", callback);
+            return button;
+        }
+
+        function changeScreen(render) {
+            const version = ++screenVersion;
+            window.clearTimeout(answerTimer);
+            wishesEntry.hidden = true;
+            screen.classList.remove("entering");
+            screen.classList.add("leaving");
+            window.setTimeout(() => {
+                if (version !== screenVersion) return;
+                screen.replaceChildren();
+                screen.classList.remove("leaving");
+                screen.classList.add("entering");
+                window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+                render(version);
+            }, reducedMotion ? 0 : 240);
+        }
+
+        async function startPage(version) {
+            wishesEntry.hidden = false;
+            const content = makeText("div", "content");
+            const title = makeText("h1");
+            const prompt = makeText("p", "prompt");
+            content.append(title, prompt);
+            screen.append(content);
+            if (!await typeText(title, "Happy Anniversary Shakhcunni", version, 48)) return;
+            if (!await typeText(prompt, "So, do you love me?", version, 42)) return;
+
+            const choices = makeText("div", "choices");
+            choices.append(
+                makeButton("Yes", () => revealProof(version)),
+                makeButton("No", sadFinal, true)
+            );
+            content.append(choices);
+        }
+
+        function revealProof(version) {
+            if (version !== screenVersion || screen.querySelector(".continue-wrap")) return;
+            const wrap = makeText("div", "continue-wrap");
+            const pointer = makeText("span", "pointing");
+            const arrow = makeText("span", "arrow");
+            const thisText = makeText("span");
+            pointer.append(arrow, document.createTextNode(" "), thisText);
+            wrap.append(pointer);
+            document.querySelector(".content").append(wrap);
+            typeText(arrow, "↘", version, 70).then(ok => ok && typeText(thisText, "this", version, 75));
+            const button = makeButton("Then prove it", questionOne);
+            wrap.append(button);
+        }
+
+        function questionOne() {
+            changeScreen(async version => {
+                const content = makeText("div", "content");
+                const question = makeText("h2");
+                content.append(question);
+                screen.append(content);
+                if (!await typeText(question, "What's my favorite food?", version, 48)) return;
+                const choices = makeText("div", "choices");
+                choices.append(
+                    makeButton("Tehari", reactionPage),
+                    makeButton("Curd", reactionPage, true)
+                );
+                content.append(choices);
+            });
+        }
+
+        function reactionPage() {
+            changeScreen(async version => {
+                const content = makeText("div", "content");
+                const reaction = makeText("div", "reaction");
+                const firstGroup = makeText("div", "reaction-group");
+                const firstLine = makeText("p");
+                firstGroup.append(firstLine);
+                reaction.append(firstGroup);
+
+                const secondGroup = makeText("div", "reaction-group");
+                const secondLine = makeText("p");
+                const question = makeText("p", "question-line");
+                content.append(reaction);
+                screen.append(content);
+                if (!await typeText(firstLine, "Noooo, I love Roti Pitha", version, 38)) return;
+                const gap = makeText("div", "reaction-gap");
+                const kittenGif = makeText("img");
+                kittenGif.src = "dramatic-baby-cat.gif";
+                kittenGif.alt = "Dramatic baby cat";
+                kittenGif.addEventListener("error", () => { kittenGif.hidden = true; }, { once: true });
+                gap.append(kittenGif);
+                reaction.append(gap, secondGroup);
+                secondGroup.append(secondLine);
+                if (!await typeText(secondLine, "You don't even love me", version, 38)) return;
+                reaction.append(question);
+                if (!await typeText(question, "Now tell the truth, you love me?", version, 38)) return;
+                const choices = makeText("div", "choices");
+                choices.append(
+                    makeButton("No", sadFinal),
+                    makeButton("Obviously not", sadFinal, true)
+                );
+                content.append(choices);
+                answerTimer = window.setTimeout(() => {
+                    if (version !== screenVersion || screen.querySelector(".more-link-button")) return;
+                    const moreButton = makeButton("", () => revealMore(version), true);
+                    moreButton.classList.add("more-link-button");
+                    content.append(moreButton);
+                    typeText(moreButton, "More..", version, 42);
+                }, 15000);
+            });
+        }
+
+        function sadFinal() {
+            changeScreen(async version => {
+                const content = makeText("div", "content");
+                const gif = makeText("img", "sad-gif");
+                gif.src = "ok-cat-okay-cat.gif";
+                gif.alt = "Okay cat";
+                gif.addEventListener("error", () => { gif.hidden = true; }, { once: true });
+                const message = makeText("h2");
+                content.append(gif, message);
+                screen.append(content);
+                await typeText(message, "Alright, have a good life. Bye.", version, 42);
+            });
+        }
+
+        async function revealMore(version) {
+            if (version !== screenVersion || screen.querySelector(".more-actions")) return;
+            const actions = makeText("div", "more-actions");
+            const button = makeButton("", codePage);
+            button.classList.add("secondary");
+            actions.append(button);
+            document.querySelector(".content").append(actions);
+            await typeText(button, "Try one more time to prove the love", version, 36);
+        }
+
+        function codePage() {
+            changeScreen(version => {
+                const content = makeText("div", "content");
+                const prompt = makeText("p", "prompt");
+                prompt.textContent = "Enter the code to get the chance";
+                const form = makeText("form", "code-form");
+                const input = document.createElement("input");
+                input.type = "text";
+                input.autocomplete = "off";
+                input.setAttribute("aria-label", "Code");
+                const submit = document.createElement("button");
+                submit.type = "submit";
+                submit.textContent = "Submit";
+                const help = document.createElement("a");
+                help.className = "help-link";
+                help.href = "#";
+                const feedback = makeText("p", "feedback");
+                feedback.setAttribute("aria-live", "polite");
+                form.append(input, submit);
+                content.append(prompt, form, help, feedback);
+                screen.append(content);
+
+                typeText(help, "How to get the code?", version, 42).then(ok => {
+                    if (ok) help.hidden = false;
+                });
+                help.hidden = true;
+                help.addEventListener("click", event => {
+                    event.preventDefault();
+                    typeText(feedback, "kiss the person you love most", version, 48);
+                });
+                form.addEventListener("submit", event => {
+                    event.preventDefault();
+                    if (input.value.trim().toLowerCase() === "shakhcunni") return questionTwo();
+                    typeText(feedback, "Wrong code, try again", version, 38);
+                    input.focus();
+                });
+            });
+        }
+
+        function questionTwo() {
+            changeScreen(async version => {
+                const content = makeText("div", "content");
+                const question = makeText("h2");
+                content.append(question);
+                screen.append(content);
+                if (!await typeText(question, "What's my favourite game now?", version, 48)) return;
+
+                const choices = makeText("div", "choices");
+                const coc = makeButton("COC", sadFinal);
+                const minecraft = makeButton("Minecraft", sadFinal, true);
+                choices.append(coc, minecraft);
+                content.append(choices);
+                answerTimer = window.setTimeout(() => {
+                    if (version !== screenVersion) return;
+                    coc.classList.add("swap-out");
+                    window.setTimeout(() => {
+                        if (version !== screenVersion) return;
+                        const gta = makeButton("GTA 6", happyFinal);
+                        gta.classList.add("swap-in");
+                        coc.replaceWith(gta);
+                    }, reducedMotion ? 0 : 420);
+                }, 15000);
+            });
+        }
+
+        function happyFinal() {
+            changeScreen(async version => {
+                const content = makeText("div", "content happy");
+                const message = makeText("h2");
+                const kiss = makeText("p", "happy-kiss");
+                const gap = makeText("div", "happy-gap");
+                gap.setAttribute("aria-hidden", "true");
+                const question = makeText("h2", "happy-question");
+                content.append(message, kiss, gap, question);
+                screen.append(content);
+                if (!await typeText(message, "Owwwwh, you love meee. I also love you so so soooo much babe.....", version, 52)) return;
+                if (!await typeText(kiss, "Ummmmmmmaaaaaahhhhhh😘", version, 52)) return;
+                if (!await typeText(question, "Do I love you?", version, 52)) return;
+
+                const actions = makeText("div", "happy-actions");
+                const yes = makeButton("Yes", () => {
+                    if (version !== screenVersion || !question.isConnected) return;
+                    spawnHearts(content);
+                    const gif = makeText("img", "love-gif");
+                    gif.src = "unnamed.gif";
+                    gif.alt = "";
+                    gif.addEventListener("error", () => { gif.hidden = true; }, { once: true });
+                    question.after(gif);
+                    actions.remove();
+
+                    const wishesArea = makeText("div", "wishes-area");
+                    wishesArea.setAttribute("aria-live", "polite");
+                    const wishesLink = makeText("a", "wishes-link");
+                    wishesLink.href = "#";
+                    wishesLink.addEventListener("click", event => {
+                        event.preventDefault();
+                        if (!wishesLink.isConnected) return;
+                        wishesLink.remove();
+
+                        const form = makeText("form", "wish-form");
+                        const input = makeText("textarea", "wish-input");
+                        input.setAttribute("aria-label", "Your wish");
+                        const wishError = makeText("p", "wish-error");
+                        wishError.hidden = true;
+                        const submit = document.createElement("button");
+                        submit.type = "submit";
+                        submit.textContent = "Submit";
+                        submit.classList.add("wish-submit");
+                        form.append(input, wishError, submit);
+                        wishesArea.append(form);
+                        input.focus();
+
+                        form.addEventListener("submit", async submitEvent => {
+                            submitEvent.preventDefault();
+                            const wish = input.value.trim();
+                            if (!wish) {
+                                wishError.hidden = false;
+                                await typeText(wishError, "Please write a wish before submitting.", version, 36);
+                                input.focus();
+                                return;
+                            }
+
+                            submit.disabled = true;
+                            try {
+                                const services = await getFirebaseServices();
+                                await services.firestoreSdk.addDoc(
+                                    services.firestoreSdk.collection(services.db, "wishes"),
+                                    {
+                                        text: wish,
+                                        createdAt: services.firestoreSdk.serverTimestamp()
+                                    }
+                                );
+                                if (version !== screenVersion) return;
+                                form.remove();
+                                const result = makeText("p", "wish-result");
+                                wishesArea.append(result);
+                                if (await typeText(result, "Wish Granted", version, 48)) {
+                                    answerTimer = window.setTimeout(() => {
+                                        if (version === screenVersion) showGoodWishesPage();
+                                    }, 5000);
+                                }
+                            } catch (error) {
+                                console.error("Could not save wish.", error);
+                                wishError.hidden = false;
+                                const message = error.code === "permission-denied"
+                                    ? "Could not save your wish because Firestore rules blocked it. Deploy the Firestore rules and try again."
+                                    : error.code === "failed-precondition"
+                                        ? "Could not save your wish because Cloud Firestore is not ready. Check the Firebase setup and try again."
+                                        : error.code === "unavailable"
+                                            ? "Firebase is temporarily unavailable. Check your connection and try again."
+                                            : "Could not save your wish. Please check the Firebase setup and try again.";
+                                await typeText(wishError, message, version, 24);
+                                submit.disabled = false;
+                            }
+                        });
+                    });
+                    wishesArea.append(wishesLink);
+                    content.append(wishesArea);
+                    typeText(wishesLink, "any wishes?", version, 48);
+                });
+                const nope = makeButton("Nope", () => dodgeNope(actions, nope), true);
+                nope.classList.add("dodge-button");
+                nope.addEventListener("pointerenter", () => dodgeNope(actions, nope));
+                actions.append(yes, nope);
+                content.append(actions);
+            });
+        }
+
+        function showGoodWishesPage() {
+            changeScreen(async version => {
+                const content = makeText("div", "content good-wishes");
+                content.setAttribute("role", "region");
+                content.setAttribute("aria-label", "A little message for you");
+                content.tabIndex = 0;
+                const title = makeText("h2");
+                const wishes = [
+                    "Today is Our first annivesery. soooo special,right? no no , so so soo much special. I think that's one of the greatest special day in my life. also rest of the special days also revolve around you. first meetup, first time we sat side by side, first time i held your hands, and the time i rested my head on your shoulder....every one of them is special. I have a very bad tempar, you know. I'm a little bit possesive when it comes to you. I cannot tolerate even this much. I'm a very jealous person. I love you sooo much, you can't even imagine. And i need you. without you, i'm nothing. You're my brave, my confidence, my motivation & the reason why i live.  I wish , you could achieve what ever you want. May all your wishes come true. I'm always here for you . even if i die, imagine that I am somewhere nearby. May your life be full of happiness—whether with me or with someone else. Though I’ll be terribly jealous if it happened with someone else.",
+                    "my last wish is that, when I die, I could see you're happy. no matter where ever you are",
+                ];
+                content.append(title);
+                screen.append(content);
+                if (!await typeText(title, "A little message for you 💌", version, 48)) return;
+
+                for (const wish of wishes) {
+                    const paragraph = makeText("p");
+                    content.append(paragraph);
+                    if (!await typeText(paragraph, wish, version, 12)) return;
+                }
+            });
+        }
+
+        function openWishesPage() {
+            changeScreen(version => {
+                const content = makeText("div", "content");
+                const prompt = makeText("p", "prompt");
+                prompt.textContent = "Enter the code to read wishes";
+                const form = makeText("form", "code-form");
+                const input = document.createElement("input");
+                input.type = "text";
+                input.autocomplete = "off";
+                input.autocapitalize = "off";
+                input.spellcheck = false;
+                input.placeholder = "Enter code";
+                input.setAttribute("aria-label", "Wishes code");
+                input.required = true;
+                const submit = document.createElement("button");
+                submit.type = "submit";
+                submit.textContent = "Submit";
+                const feedback = makeText("p", "feedback");
+                feedback.setAttribute("aria-live", "polite");
+                const back = makeText("a", "wishes-back");
+                back.href = "#";
+                back.textContent = "Back to site";
+                back.addEventListener("click", event => {
+                    event.preventDefault();
+                    changeScreen(startPage);
+                });
+                form.append(input, submit);
+                content.append(prompt, form, feedback, back);
+                screen.append(content);
+                input.focus();
+
+                form.addEventListener("submit", async event => {
+                    event.preventDefault();
+                    submit.disabled = true;
+                    feedback.textContent = "Checking code...";
+
+                    try {
+                        const services = await getFirebaseServices();
+                        await services.authSdk.signInWithEmailAndPassword(
+                            services.auth,
+                            services.wishesAdminEmail,
+                            input.value.trim()
+                        );
+                        if (version !== screenVersion) {
+                            await services.authSdk.signOut(services.auth);
+                            return;
+                        }
+
+                        activeFirebaseServices = services;
+                        wishesOpen = true;
+                        window.history.pushState(
+                            { wishesPage: true },
+                            "",
+                            `${window.location.pathname}${window.location.search}#wishes`
+                        );
+                        showWishesPage(services);
+                    } catch (error) {
+                        console.error("Could not open Wishes Page.", error);
+                        if (version !== screenVersion) return;
+                        feedback.textContent = error.message && error.message.startsWith("Firebase is not configured")
+                            ? "Wishes are not configured yet. Follow Surprise/FIREBASE_SETUP.md."
+                            : error.code === "auth/invalid-credential"
+                                || error.code === "auth/invalid-login-credentials"
+                                || error.code === "auth/wrong-password"
+                                ? "Wrong code. Try again."
+                                : "Could not open Wishes Page. Check the Firebase setup and try again.";
+                    } finally {
+                        if (version === screenVersion) submit.disabled = false;
+                    }
+                });
+            });
+        }
+
+        function showWishesPage(services) {
+            changeScreen(async version => {
+                const content = makeText("div", "content wishes-content");
+                const header = makeText("div", "wishes-header");
+                const title = makeText("h2");
+                title.textContent = "Wishes Page";
+                const controls = makeText("div", "wishes-controls");
+                const exportButton = makeButton("Export", async () => {
+                    exportButton.disabled = true;
+                    feedback.textContent = "Preparing export...";
+                    try {
+                        const snapshot = await services.firestoreSdk.getDocs(
+                            services.firestoreSdk.query(
+                                services.firestoreSdk.collection(services.db, "wishes"),
+                                services.firestoreSdk.orderBy("createdAt", "desc")
+                            )
+                        );
+                        if (version !== screenVersion) return;
+                        savedWishes = snapshot.docs.map(wishDoc => ({ id: wishDoc.id, ...wishDoc.data() }));
+                        renderWishes();
+                        exportWishes(savedWishes);
+                        feedback.textContent = "";
+                    } catch (error) {
+                        console.error("Could not export wishes.", error);
+                        feedback.textContent = "Could not export wishes. Please try again.";
+                    } finally {
+                        exportButton.disabled = false;
+                    }
+                });
+                controls.append(exportButton);
+                header.append(title, controls);
+
+                const back = makeText("a", "wishes-back");
+                back.href = "#";
+                back.textContent = "Back to site";
+                back.addEventListener("click", event => {
+                    event.preventDefault();
+                    if (window.history.state && window.history.state.wishesPage) {
+                        window.history.back();
+                    } else {
+                        leaveWishesPage();
+                    }
+                });
+
+                const feedback = makeText("p", "wishes-feedback");
+                feedback.setAttribute("aria-live", "polite");
+                const list = makeText("div", "wishes-list");
+                content.append(header, back, feedback, list);
+                screen.append(content);
+                feedback.textContent = "Loading wishes...";
+
+                let savedWishes = [];
+                function renderWishes() {
+                    list.replaceChildren();
+                    if (savedWishes.length === 0) {
+                        list.append(makeText("p", "wish-item-text"));
+                        list.lastElementChild.textContent = "No wishes saved yet.";
+                        return;
+                    }
+
+                    for (const savedWish of savedWishes) {
+                        const row = makeText("article", "wish-item");
+                        row.tabIndex = 0;
+                        row.setAttribute("aria-label", "Wish. Tap to show its delete option.");
+                        const text = makeText("p", "wish-item-text");
+                        text.textContent = savedWish.text;
+                        const date = makeText("time");
+                        if (savedWish.createdAt) {
+                            const wishDate = savedWish.createdAt.toDate();
+                            date.dateTime = wishDate.toISOString();
+                            date.textContent = formatBangladeshDateTime(wishDate);
+                        } else {
+                            date.textContent = "Date unavailable";
+                        }
+
+                        const deleteButton = makeButton("Delete", async event => {
+                            event.stopPropagation();
+                            if (!window.confirm("শুধু এই wish-টি মুছবেন?")) return;
+                            deleteButton.disabled = true;
+                            try {
+                                await services.firestoreSdk.deleteDoc(
+                                    services.firestoreSdk.doc(services.db, "wishes", savedWish.id)
+                                );
+                                savedWishes = savedWishes.filter(item => item.id !== savedWish.id);
+                                feedback.textContent = "";
+                                renderWishes();
+                            } catch (error) {
+                                console.error("Could not delete wish.", error);
+                                feedback.textContent = "Could not delete that wish. Please try again.";
+                                deleteButton.disabled = false;
+                            }
+                        }, true);
+                        deleteButton.classList.add("wish-delete");
+                        row.addEventListener("click", event => {
+                            if (event.target instanceof Element && event.target.closest("button")) return;
+                            row.classList.toggle("delete-visible");
+                        });
+                        row.addEventListener("keydown", event => {
+                            if (event.key === "Enter" || event.key === " ") {
+                                event.preventDefault();
+                                row.classList.toggle("delete-visible");
+                            }
+                        });
+                        row.append(text, date, deleteButton);
+                        list.append(row);
+                    }
+                }
+
+                try {
+                    const snapshot = await services.firestoreSdk.getDocs(
+                        services.firestoreSdk.query(
+                            services.firestoreSdk.collection(services.db, "wishes"),
+                            services.firestoreSdk.orderBy("createdAt", "desc")
+                        )
+                    );
+                    if (version !== screenVersion) return;
+                    savedWishes = snapshot.docs.map(wishDoc => ({ id: wishDoc.id, ...wishDoc.data() }));
+                    feedback.textContent = "";
+                    renderWishes();
+                } catch (error) {
+                    console.error("Could not load wishes.", error);
+                    feedback.textContent = "Could not load wishes. Please check the Firebase setup and try again.";
+                }
+            });
+        }
+
+        function formatBangladeshDateTime(date) {
+            return new Intl.DateTimeFormat("en-BD", {
+                timeZone: "Asia/Dhaka",
+                dateStyle: "medium",
+                timeStyle: "medium"
+            }).format(date);
+        }
+
+        function exportWishes(wishes) {
+            const quoteCsv = value => `"${String(value).replace(/"/g, '""')}"`;
+            const rows = [
+                ["Wish", "Bangladesh date and time", "Server timestamp (UTC)"],
+                ...wishes.map(wish => {
+                    const date = wish.createdAt ? wish.createdAt.toDate() : null;
+                    return [
+                        wish.text,
+                        date ? formatBangladeshDateTime(date) : "Date unavailable",
+                        date ? date.toISOString() : ""
+                    ];
+                })
+            ];
+            const csv = `\uFEFF${rows.map(row => row.map(quoteCsv).join(",")).join("\r\n")}`;
+            const file = new Blob([csv], { type: "text/csv;charset=utf-8" });
+            const url = URL.createObjectURL(file);
+            const link = makeText("a");
+            link.href = url;
+            link.download = "wishes.csv";
+            link.click();
+            window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        async function leaveWishesPage() {
+            if (!wishesOpen) return;
+            wishesOpen = false;
+            const services = activeFirebaseServices;
+            activeFirebaseServices = null;
+            changeScreen(startPage);
+            if (services) {
+                try {
+                    await services.authSdk.signOut(services.auth);
+                } catch (error) {
+                    console.error("Could not sign out after leaving Wishes Page.", error);
+                    window.alert("Could not sign out. Please close this page and reopen it.");
+                }
+            }
+        }
+
+        wishesEntry.addEventListener("click", openWishesPage);
+        wishesEntry.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openWishesPage();
+            }
+        });
+        window.addEventListener("popstate", event => {
+            if (wishesOpen && !(event.state && event.state.wishesPage)) {
+                leaveWishesPage();
+            } else if (!wishesOpen && event.state && event.state.wishesPage) {
+                window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+            }
+        });
+        window.addEventListener("pagehide", () => {
+            if (activeFirebaseServices && activeFirebaseServices.auth.currentUser) {
+                activeFirebaseServices.authSdk.signOut(activeFirebaseServices.auth).catch(error => {
+                    console.error("Could not sign out when leaving the page.", error);
+                });
+            }
+        });
+        window.addEventListener("pageshow", event => {
+            if (event.persisted) {
+                wishesOpen = false;
+                activeFirebaseServices = null;
+                window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+                changeScreen(startPage);
+            }
+        });
+
+        function spawnHearts(container) {
+            for (let index = 0; index < 14; index++) {
+                const heart = makeText("span", "heart");
+                heart.textContent = "♥";
+                heart.setAttribute("aria-hidden", "true");
+                heart.style.setProperty("--left", `${Math.random() * 94}%`);
+                heart.style.setProperty("--size", `${14 + Math.random() * 26}px`);
+                heart.style.setProperty("--duration", `${3.2 + Math.random() * 2.4}s`);
+                heart.style.setProperty("--delay", `${Math.random() * .8}s`);
+                container.append(heart);
+            }
+        }
+
+        function dodgeNope(actions, button) {
+            const padding = 8;
+            const maxLeft = Math.max(padding, actions.clientWidth - button.offsetWidth - padding);
+            const maxTop = Math.max(padding, actions.clientHeight - button.offsetHeight - padding);
+            const spots = [
+                [padding, padding],
+                [maxLeft, padding],
+                [padding, maxTop],
+                [maxLeft, maxTop]
+            ];
+            const [left, top] = spots[Math.floor(Math.random() * spots.length)];
+            button.style.left = `${left}px`;
+            button.style.top = `${top}px`;
+        }
+
+        changeScreen(startPage);
+    </script>
+</body>
+</html>
