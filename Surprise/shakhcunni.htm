@@ -805,6 +805,8 @@
         function codePage() {
             changeScreen(version => {
                 const content = makeText("div", "content");
+                const prompt = makeText("p", "prompt");
+                prompt.textContent = "Enter the code to get the chance";
                 const form = makeText("form", "code-form");
                 const input = document.createElement("input");
                 input.type = "text";
@@ -819,7 +821,7 @@
                 const feedback = makeText("p", "feedback");
                 feedback.setAttribute("aria-live", "polite");
                 form.append(input, submit);
-                content.append(form, help, feedback);
+                content.append(prompt, form, help, feedback);
                 screen.append(content);
 
                 typeText(help, "How to get the code?", version, 42).then(ok => {
