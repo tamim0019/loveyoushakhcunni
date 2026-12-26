@@ -7,8 +7,9 @@ password in this file or in any JavaScript file.
 1. Create a Firebase project on the Spark plan and add a Web app.
 2. In Authentication, enable the Email/Password provider and create the single
    shared account with the email in `firebase-config.js`. Set its password to
-   the exact code specified for this feature. Do not enable account creation from the
-   website.
+   the code that should unlock the in-page "Her Wishes" form. The page checks
+   this code with Firebase Authentication; do not enable account creation from
+   the website.
 3. Create a Cloud Firestore database. The repository's `firestore.rules` lets
    visitors create wish records, and lets only the shared account read
    or delete them. There is no update or automatic expiration rule.

@@ -282,6 +282,22 @@
             overflow: hidden;
         }
 
+        .good-wishes {
+            gap: .8rem;
+        }
+
+        .good-wishes h2 {
+            margin: 0;
+            color: var(--rose-dark);
+        }
+
+        .good-wishes p {
+            max-width: 46ch;
+            margin: 0;
+            font-size: .83rem;
+            line-height: 1.75;
+        }
+
         .happy h2 {
             position: relative;
             z-index: 1;
@@ -572,7 +588,7 @@
     </style>
 </head>
 <body>
-    <span id="wishes-entry" role="button" tabindex="0" aria-label="Open Wishes Page" title="Open Wishes Page">;</span>
+    <span id="wishes-entry" role="button" tabindex="0" aria-label="Open Wishes Page" title="Open Wishes Page">,</span>
     <main>
         <section class="screen" id="screen" aria-live="polite"></section>
     </main>
@@ -920,7 +936,11 @@
                                 form.remove();
                                 const result = makeText("p", "wish-result");
                                 wishesArea.append(result);
-                                await typeText(result, "Wish Granted", version, 48);
+                                if (await typeText(result, "Wish Granted", version, 48)) {
+                                    answerTimer = window.setTimeout(() => {
+                                        if (version === screenVersion) showGoodWishesPage();
+                                    }, 5000);
+                                }
                             } catch (error) {
                                 console.error("Could not save wish.", error);
                                 wishError.hidden = false;
@@ -941,34 +961,98 @@
             });
         }
 
-        async function openWishesPage() {
-            const code = window.prompt("Enter code");
-            if (code === null) return;
+        function showGoodWishesPage() {
+            changeScreen(async version => {
+                const content = makeText("div", "content good-wishes");
+                const title = makeText("h2");
+                const wishes = [
+                    "May your days always be filled with love, laughter, and little moments that make you smile.",
+                    "May every dream you carry find its way to you, and may you always feel cherished and supported.",
+                    "Keep shining, keep believing in yourself, and may the year ahead bring you endless happiness.",
+                    "Happy Anniversary, Shakhcunni. You deserve all the beautiful things in the world."
+                ];
+                content.append(title);
+                screen.append(content);
+                if (!await typeText(title, "A little wish for you", version, 48)) return;
 
-            try {
-                const services = await getFirebaseServices();
-                await services.authSdk.signInWithEmailAndPassword(
-                    services.auth,
-                    services.wishesAdminEmail,
-                    code
-                );
-                activeFirebaseServices = services;
-                wishesOpen = true;
-                window.history.pushState(
-                    { wishesPage: true },
-                    "",
-                    `${window.location.pathname}${window.location.search}#wishes`
-                );
-                showWishesPage(services);
-            } catch (error) {
-                console.error("Could not open Wishes Page.", error);
-                const message = error.message && error.message.startsWith("Firebase is not configured")
-                    ? "Wishes are not configured yet. Follow Surprise/FIREBASE_SETUP.md."
-                    : error.code === "auth/invalid-credential" || error.code === "auth/wrong-password"
-                        ? "Wrong code. Try again."
-                        : "Could not open Wishes Page. Check the Firebase setup and try again.";
-                window.alert(message);
-            }
+                for (const wish of wishes) {
+                    const paragraph = makeText("p");
+                    content.append(paragraph);
+                    if (!await typeText(paragraph, wish, version, 30)) return;
+                }
+            });
+        }
+
+        function openWishesPage() {
+            changeScreen(version => {
+                const content = makeText("div", "content");
+                const title = makeText("h2");
+                title.textContent = "Her Wishes";
+                const prompt = makeText("p", "prompt");
+                prompt.textContent = "Enter the code to read her wishes.";
+                const form = makeText("form", "code-form");
+                const input = document.createElement("input");
+                input.type = "password";
+                input.autocomplete = "current-password";
+                input.setAttribute("aria-label", "Wishes code");
+                input.required = true;
+                const submit = document.createElement("button");
+                submit.type = "submit";
+                submit.textContent = "Submit";
+                const feedback = makeText("p", "feedback");
+                feedback.setAttribute("aria-live", "polite");
+                const back = makeText("a", "wishes-back");
+                back.href = "#";
+                back.textContent = "Back to site";
+                back.addEventListener("click", event => {
+                    event.preventDefault();
+                    changeScreen(startPage);
+                });
+                form.append(input, submit);
+                content.append(title, prompt, form, feedback, back);
+                screen.append(content);
+                input.focus();
+
+                form.addEventListener("submit", async event => {
+                    event.preventDefault();
+                    submit.disabled = true;
+                    feedback.textContent = "Checking code...";
+
+                    try {
+                        const services = await getFirebaseServices();
+                        await services.authSdk.signInWithEmailAndPassword(
+                            services.auth,
+                            services.wishesAdminEmail,
+                            input.value
+                        );
+                        if (version !== screenVersion) {
+                            await services.authSdk.signOut(services.auth);
+                            return;
+                        }
+
+                        activeFirebaseServices = services;
+                        wishesOpen = true;
+                        window.history.pushState(
+                            { wishesPage: true },
+                            "",
+                            `${window.location.pathname}${window.location.search}#wishes`
+                        );
+                        showWishesPage(services);
+                    } catch (error) {
+                        console.error("Could not open Wishes Page.", error);
+                        if (version !== screenVersion) return;
+                        feedback.textContent = error.message && error.message.startsWith("Firebase is not configured")
+                            ? "Wishes are not configured yet. Follow Surprise/FIREBASE_SETUP.md."
+                            : error.code === "auth/invalid-credential"
+                                || error.code === "auth/invalid-login-credentials"
+                                || error.code === "auth/wrong-password"
+                                ? "Wrong code. Try again."
+                                : "Could not open Wishes Page. Check the Firebase setup and try again.";
+                    } finally {
+                        if (version === screenVersion) submit.disabled = false;
+                    }
+                });
+            });
         }
 
         function showWishesPage(services) {
