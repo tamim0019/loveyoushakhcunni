@@ -928,16 +928,15 @@
                 if (!await typeText(kiss, "Ummmmmmmaaaaaahhhhhh😘", version, 52)) return;
                 if (!await typeText(question, "Do I love you?", version, 52)) return;
 
-                const gif = makeText("img", "love-gif");
-                gif.src = "unnamed.gif";
-                gif.alt = "";
-                gif.addEventListener("error", () => { gif.hidden = true; }, { once: true });
-                question.after(gif);
-
                 const actions = makeText("div", "happy-actions");
                 const yes = makeButton("Yes", () => {
                     if (version !== screenVersion || !question.isConnected) return;
                     spawnHearts(content);
+                    const gif = makeText("img", "love-gif");
+                    gif.src = "unnamed.gif";
+                    gif.alt = "";
+                    gif.addEventListener("error", () => { gif.hidden = true; }, { once: true });
+                    question.after(gif);
                     actions.remove();
 
                     const wishesArea = makeText("div", "wishes-area");
