@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flour & Frost — Cake Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #28231f;
+      --muted: #756d66;
+      --cream: #f7f3ec;
+      --paper: #fffdf8;
+      --berry: #ad4f67;
+      --berry-dark: #86394c;
+      --sage: #78836a;
+      --line: #ddd5c9;
+      --gold: #d79c48;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "DM Sans", sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-family: "Fraunces", serif;
+      font-size: 25px;
+      font-weight: 700;
+    }
+    .brand span { color: var(--berry); }
+    .nav-links { display: flex; gap: 30px; }
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      position: relative;
+    }
+    .cart-count {
+      position: absolute;
+      right: -3px;
+      top: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 9px;
+      background: var(--berry);
+      color: white;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero {
+      max-width: 1180px;
+      min-height: 590px;
+      margin: 0 auto 72px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 42% 58%;
+      align-items: center;
+    }
+    .hero-copy { position: relative; z-index: 2; padding-right: 20px; }
+    .eyebrow {
+      color: var(--berry);
+      text-transform: uppercase;
+      letter-spacing: 2.2px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 520px;
+      margin-bottom: 22px;
+      font-family: "Fraunces", serif;
+      font-size: clamp(48px, 6vw, 78px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 430px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+    .primary-btn, .secondary-btn {
+      min-height: 50px;
+      border-radius: 4px;
+      padding: 0 22px;
+      font-weight: 700;
+      border: 1px solid var(--berry);
+    }
+    .primary-btn { background: var(--berry); color: white; }
+    .primary-btn:hover { background: var(--berry-dark); }
+    .secondary-btn { background: transparent; color: var(--berry); }
+
+    .hero-images { height: 540px; position: relative; }
+    .hero-main {
+      width: 76%;
+      height: 100%;
+      margin-left: auto;
+      object-fit: cover;
+      display: block;
+      border-radius: 4px;
+    }
+    .hero-small {
+      position: absolute;
+      left: 0;
+      bottom: -28px;
+      width: 38%;
+      height: 210px;
+      object-fit: cover;
+      border: 10px solid var(--cream);
+      border-radius: 4px;
+    }
+
+    .shop { max-width: 1180px; margin: 0 auto; padding: 20px 24px 80px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+    .section-head h2 {
+      font-family: "Fraunces", serif;
+      font-size: 42px;
+      margin-bottom: 0;
+    }
+    .filters { display: flex; gap: 8px; }
+    .filter {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      border-radius: 20px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .filter.active { background: var(--ink); border-color: var(--ink); color: white; }
+
+    .cake-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .cake-card { background: var(--paper); border: 1px solid #ebe4da; }
+    .cake-card.hidden { display: none; }
+    .cake-image-wrap { height: 290px; overflow: hidden; position: relative; }
+    .cake-image-wrap img {
+      width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease;
+    }
+    .cake-card:hover .cake-image-wrap img { transform: scale(1.03); }
+    .cake-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--paper);
+      border-radius: 3px;
+      padding: 7px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--berry);
+    }
+    .cake-info { padding: 18px; }
+    .cake-title-row { display: flex; justify-content: space-between; gap: 12px; }
+    .cake-title-row h3 {
+      font-family: "Fraunces", serif;
+      font-size: 20px;
+      margin-bottom: 7px;
+    }
+    .price { font-weight: 700; white-space: nowrap; }
+    .cake-info p { color: var(--muted); font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
+    .add-btn {
+      width: 100%; height: 42px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .add-btn:hover { background: var(--ink); color: white; border-color: var(--ink); }
+
+    .story {
+      background: #e8ecdf;
+      margin-top: 20px;
+    }
+    .story-inner {
+      max-width: 1180px;
+      min-height: 410px;
+      margin: 0 auto;
+      padding: 50px 24px;
+      display: grid;
+      grid-template-columns: 48% 52%;
+      align-items: center;
+      gap: 30px;
+    }
+    .story-image {
+      width: 100%; height: 310px; object-fit: cover; border-radius: 4px;
+    }
+    .story-copy { padding: 20px 8% 20px 10%; }
+    .story-copy h2 {
+      font-family: "Fraunces", serif;
+      font-size: 44px;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+    .story-copy p { color: var(--muted); line-height: 1.7; }
+
+    footer {
+      background: var(--ink); color: white;
+      padding: 40px 24px;
+    }
+    .footer-inner {
+      max-width: 1132px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-inner .brand { color: white; }
+    .footer-inner p { margin: 0; color: #bbb3aa; font-size: 13px; }
+
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(40,35,31,.36);
+      z-index: 20; opacity: 0; pointer-events: none; transition: .2s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: auto; }
+    .cart-drawer {
+      position: absolute; right: 0; top: 0; height: 100%; width: min(420px, 92vw);
+      background: var(--paper); padding: 24px; display: flex; flex-direction: column;
+      transform: translateX(100%); transition: .28s ease;
+    }
+    .cart-overlay.open .cart-drawer { transform: translateX(0); }
+    .cart-head { display: flex; justify-content: space-between; align-items: center; }
+    .cart-head h2 { font-family: "Fraunces", serif; margin: 0; }
+    .close-btn { border: 0; background: transparent; font-size: 24px; }
+    .cart-items { flex: 1; overflow: auto; padding: 24px 0; }
+    .cart-empty { color: var(--muted); text-align: center; margin-top: 70px; }
+    .cart-item { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .cart-item img { width: 64px; height: 64px; object-fit: cover; }
+    .cart-item strong { font-family: "Fraunces", serif; }
+    .cart-item small { display: block; color: var(--muted); margin-top: 4px; }
+    .remove-item { border: 0; background: transparent; color: var(--berry); }
+    .cart-total { border-top: 1px solid var(--line); padding-top: 18px; }
+    .total-row { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 14px; }
+    .cart-total .primary-btn { width: 100%; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 40px; }
+      .hero-copy { padding-bottom: 40px; }
+      .hero-images { height: 480px; }
+      .cake-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .nav { height: 68px; }
+      .hero { margin-bottom: 36px; padding: 20px; }
+      h1 { font-size: 48px; }
+      .hero-images { height: 390px; }
+      .hero-main { width: 84%; }
+      .hero-small { height: 150px; width: 42%; border-width: 7px; }
+      .section-head { align-items: start; flex-direction: column; gap: 18px; }
+      .section-head h2 { font-size: 36px; }
+      .filters { max-width: 100%; overflow-x: auto; }
+      .filter { white-space: nowrap; }
+      .cake-grid { grid-template-columns: 1fr; }
+      .cake-image-wrap { height: 300px; }
+      .story-inner { grid-template-columns: 1fr; }
+      .story-copy { padding: 10px 0 20px; }
+      .story-copy h2 { font-size: 38px; }
+      .footer-inner { align-items: start; flex-direction: column; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#">Flour <span>&</span> Frost</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#shop">Shop cakes</a>
+      <a href="#story">Our story</a>
+      <a href="#footer">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="cartButton" aria-label="Open shopping cart">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/><path d="M3 4h2l2.5 11h10l2-7H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Baked for your moments</p>
+        <h1>Cakes worth celebrating.</h1>
+        <p>Thoughtfully layered, beautifully finished, and baked fresh for birthdays, weddings, and everyday treats.</p>
+        <button class="primary-btn" onclick="document.querySelector('#shop').scrollIntoView()">Explore the menu</button>
+      </div>
+      <div class="hero-images">
+        <img class="hero-main" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85" alt="Chocolate celebration cake">
+        <img class="hero-small" src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=600&q=85" alt="Festive frosted cake">
+      </div>
+    </section>
+
+    <section class="shop" id="shop">
+      <div class="section-head">
+        <h2>Our cakes</h2>
+        <div class="filters" aria-label="Filter cakes">
+          <button class="filter active" data-filter="all">All cakes</button>
+          <button class="filter" data-filter="classic">Classic</button>
+          <button class="filter" data-filter="chocolate">Chocolate</button>
+          <button class="filter" data-filter="fruit">Fruit</button>
+        </div>
+      </div>
+
+      <div class="cake-grid">
+        <article class="cake-card" data-category="classic">
+          <div class="cake-image-wrap">
+            <span class="cake-badge">Bestseller</span>
+            <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=700&q=85" alt="Vanilla berry celebration cake">
+          </div>
+          <div class="cake-info">
+            <div class="cake-title-row"><h3>Vanilla Berry</h3><span class="price">$48</span></div>
+            <p>Vanilla sponge, berry compote, and silky vanilla buttercream.</p>
+            <button class="add-btn" data-name="Vanilla Berry" data-price="48" data-image="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=200&q=80">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cake-card" data-category="chocolate">
+          <div class="cake-image-wrap">
+            <span class="cake-badge">Rich & dark</span>
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85" alt="Dark chocolate cake">
+          </div>
+          <div class="cake-info">
+            <div class="cake-title-row"><h3>Midnight Cocoa</h3><span class="price">$52</span></div>
+            <p>Dark chocolate cake, cocoa ganache, and chocolate mousse.</p>
+            <button class="add-btn" data-name="Midnight Cocoa" data-price="52" data-image="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=200&q=80">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cake-card" data-category="fruit">
+          <div class="cake-image-wrap">
+            <span class="cake-badge">Seasonal</span>
+            <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=700&q=85" alt="Strawberry cream cake">
+          </div>
+          <div class="cake-info">
+            <div class="cake-title-row"><h3>Strawberry Cream</h3><span class="price">$46</span></div>
+            <p>Soft strawberry sponge, fresh cream, and macerated berries.</p>
+            <button class="add-btn" data-name="Strawberry Cream" data-price="46" data-image="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=200&q=80">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cake-card" data-category="classic">
+          <div class="cake-image-wrap">
+            <img src="https://images.unsplash.com/photo-1557925923-cd4648e211a0?auto=format&fit=crop&w=700&q=85" alt="Lemon layer cake">
+          </div>
+          <div class="cake-info">
+            <div class="cake-title-row"><h3>Lemon Cloud</h3><span class="price">$44</span></div>
+            <p>Lemon curd, tender vanilla sponge, and whipped cream icing.</p>
+            <button class="add-btn" data-name="Lemon Cloud" data-price="44" data-image="https://images.unsplash.com/photo-1557925923-cd4648e211a0?auto=format&fit=crop&w=200&q=80">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cake-card" data-category="chocolate">
+          <div class="cake-image-wrap">
+            <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=700&q=85" alt="Hazelnut chocolate cake">
+          </div>
+          <div class="cake-info">
+            <div class="cake-title-row"><h3>Hazelnut Praline</h3><span class="price">$58</span></div>
+            <p>Chocolate sponge, roasted hazelnut praline, and mascarpone.</p>
+            <button class="add-btn" data-name="Hazelnut Praline" data-price="58" data-image="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=200&q=80">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="cake-card" data-category="fruit">
+          <div class="cake-image-wrap">
+            <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=700&q=85" alt="Red velvet celebration cake">
+          </div>
+          <div class="cake-info">
+            <div class="cake-title-row"><h3>Red Velvet</h3><span class="price">$50</span></div>
+            <p>Velvety cocoa sponge, cream cheese frosting, and red berries.</p>
+            <button class="add-btn" data-name="Red Velvet" data-price="50" data-image="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=200&q=80">Add to cart</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-inner">
+        <img class="story-image" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85" alt="Baker decorating a cake">
+        <div class="story-copy">
+          <p class="eyebrow">From our kitchen</p>
+          <h2>Made slowly. Shared joyfully.</h2>
+          <p>We bake in small batches with real butter, seasonal fruit, and chocolate chosen for flavor. Every cake is finished by hand, just for you.</p>
+          <button class="secondary-btn">Meet the bakers</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="footer-inner">
+      <a class="brand" href="#">Flour <span>&</span> Frost</a>
+      <p>Fresh cakes · Local delivery · Custom orders</p>
+      <p>© 2026 Flour & Frost</p>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true">
+    <aside class="cart-drawer" role="dialog" aria-label="Shopping cart">
+      <div class="cart-head">
+        <h2>Your cart</h2>
+        <button class="close-btn" id="closeCart" aria-label="Close cart">×</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="cart-empty">Your cart is waiting for something sweet.</p>
+      </div>
+      <div class="cart-total">
+        <div class="total-row"><span>Total</span><span id="cartTotal">$0</span></div>
+        <button class="primary-btn" id="checkoutButton">Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const filters = document.querySelectorAll('.filter');
+    const cards = document.querySelectorAll('.cake-card');
+    const cart = [];
+
+    filters.forEach(filter => {
+      filter.addEventListener('click', () => {
+        filters.forEach(item => item.classList.remove('active'));
+        filter.classList.add('active');
+        const category = filter.dataset.filter;
+        cards.forEach(card => {
+          card.classList.toggle('hidden', category !== 'all' && card.dataset.category !== category);
+        });
+      });
+    });
+
+    const overlay = document.getElementById('cartOverlay');
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+
+    function openCart() {
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+    }
+    function closeCart() {
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('cartButton').addEventListener('click', openCart);
+    document.getElementById('closeCart').addEventListener('click', closeCart);
+    overlay.addEventListener('click', event => { if (event.target === overlay) closeCart(); });
+
+    function renderCart() {
+      cartCount.textContent = cart.length;
+      cartTotal.textContent = '$' + cart.reduce((sum, item) => sum + item.price, 0);
+      if (!cart.length) {
+        cartItems.innerHTML = '<p class="cart-empty">Your cart is waiting for something sweet.</p>';
+        return;
+      }
+      cartItems.innerHTML = cart.map((item, index) => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="">
+          <div><strong>${item.name}</strong><small>$${item.price}</small></div>
+          <button class="remove-item" data-index="${index}" aria-label="Remove ${item.name}">×</button>
+        </div>`).join('');
+      document.querySelectorAll('.remove-item').forEach(button => {
+        button.addEventListener('click', () => {
+          cart.splice(Number(button.dataset.index), 1);
+          renderCart();
+        });
+      });
+    }
+
+    document.querySelectorAll('.add-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        cart.push({ name: button.dataset.name, price: Number(button.dataset.price), image: button.dataset.image });
+        renderCart();
+        button.textContent = 'Added';
+        setTimeout(() => { button.textContent = 'Add to cart'; }, 900);
+      });
+    });
+
+    document.getElementById('checkoutButton').addEventListener('click', () => {
+      if (!cart.length) return;
+      alert('Thanks! Your cake order is ready for checkout.');
+    });
+  </script>
+</body>
+</html>
